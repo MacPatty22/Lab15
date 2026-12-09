@@ -1,15 +1,9 @@
 /**
  * @file voteserver.c
- * @brief Ballot box server. Collects votes from any number of terminals
- *        over a POSIX message queue and writes the final results to a file.
- *
- * Course: CPE 2600
- * Section: 1XX
+ * @brief Ballot box server. Collects votes from any number of terminals.
  * Assignment: Lab 15 - Final Project
  * @author Mac Patterson
  * Date: 12/09/2026
- *
- * Usage: ./voteserver [-c candidates_file] [-o results_file] [-h]
  */
 
 #include <errno.h>
@@ -151,22 +145,12 @@ int main(int argc, char *argv[])
     return 0;
 }
 
-/**
- * @brief Signal handler that tells the main loop to stop.
- * @param sig signal number (unused)
- */
 static void handle_signal(int sig)
 {
     (void)sig;
     running = 0;
 }
 
-/**
- * @brief Reads one candidate name per line into a dynamic array.
- * @param path candidates file path
- * @param b ballot to fill
- * @return 0 on success, -1 on error
- */
 static int load_candidates(const char *path, ballot_t *b)
 {
     FILE *fp = fopen(path, "r");
@@ -211,12 +195,6 @@ static int load_candidates(const char *path, ballot_t *b)
     return 0;
 }
 
-/**
- * @brief Validates and records one vote. Each voter name can vote once.
- * @param b ballot state
- * @param msg incoming vote
- * @param rep reply to fill in
- */
 static void handle_vote(ballot_t *b, const vote_msg_t *msg, reply_msg_t *rep)
 {
     for (int i = 0; i < b->num_voters; i++)
@@ -270,12 +248,6 @@ static void handle_vote(ballot_t *b, const vote_msg_t *msg, reply_msg_t *rep)
     printf("[VOTE]   %s (pid %d) -> %s\n", msg->voter, (int)msg->pid, pick->name);
 }
 
-/**
- * @brief Formats the current tally and leader into a string.
- * @param b ballot state
- * @param buf output buffer
- * @param len buffer size
- */
 static void build_results(const ballot_t *b, char *buf, size_t len)
 {
     size_t used = snprintf(buf, len, "---- Results (%d votes) ----\n", b->num_voters);
@@ -317,12 +289,6 @@ static void build_results(const ballot_t *b, char *buf, size_t len)
     }
 }
 
-/**
- * @brief Formats the list of candidates into a string.
- * @param b ballot state
- * @param buf output buffer
- * @param len buffer size
- */
 static void build_list(const ballot_t *b, char *buf, size_t len)
 {
     size_t used = snprintf(buf, len, "Candidates:\n");
@@ -332,11 +298,6 @@ static void build_list(const ballot_t *b, char *buf, size_t len)
     }
 }
 
-/**
- * @brief Sends a reply to the private queue of the terminal with this pid.
- * @param pid pid of the voting terminal
- * @param rep reply to send
- */
 static void send_reply(pid_t pid, const reply_msg_t *rep)
 {
     char name[64];
@@ -355,12 +316,6 @@ static void send_reply(pid_t pid, const reply_msg_t *rep)
     mq_close(mq);
 }
 
-/**
- * @brief Writes the final results with a timestamp to a file.
- * @param path output file path
- * @param b ballot state
- * @return 0 on success, -1 on error
- */
 static int write_results(const char *path, const ballot_t *b)
 {
     FILE *fp = fopen(path, "w");
@@ -385,10 +340,6 @@ static int write_results(const char *path, const ballot_t *b)
     return 0;
 }
 
-/**
- * @brief Frees all dynamic memory in the ballot.
- * @param b ballot to free
- */
 static void free_ballot(ballot_t *b)
 {
     free(b->cands);

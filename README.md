@@ -1,7 +1,6 @@
 # Lab 15 - Voting Machine
 
 **Course:** CPE 2600 - Systems Programming
-**Section:** 1XX
 **Author:** Mac Patterson
 
 ## Purpose

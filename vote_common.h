@@ -1,9 +1,6 @@
 /**
  * @file vote_common.h
  * @brief Shared message formats and queue names for the voting machine.
- *
- * Course: CPE 2600
- * Section: 1XX
  * Assignment: Lab 15 - Final Project
  * @author Mac Patterson
  * Date: 12/09/2026

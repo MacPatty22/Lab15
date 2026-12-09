@@ -1,17 +1,10 @@
 /**
  * @file vote.c
  * @brief Voting terminal. Sends a vote or a query to the ballot box server
- *        and prints the server's reply.
- *
  * Course: CPE 2600
- * Section: 1XX
  * Assignment: Lab 15 - Final Project
  * @author Mac Patterson
  * Date: 12/09/2026
- *
- * Usage: ./vote -c candidate [-u voter_name]
- *        ./vote -l          (list candidates)
- *        ./vote -r          (show current results)
  */
 
 #include <errno.h>
@@ -130,10 +123,6 @@ int main(int argc, char *argv[])
     return status;
 }
 
-/**
- * @brief Prints usage information.
- * @param prog program name
- */
 static void usage(const char *prog)
 {
     fprintf(stderr,
